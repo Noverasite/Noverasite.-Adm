@@ -183,3 +183,87 @@ textarea {
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing
+/* === NOVERASITE DASHBOARD REFINEMENT === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f5fb;
+  color: #29243a;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sidebar {
+  background: #24164b;
+  color: #fff;
+}
+
+.main-content,
+main {
+  background: #f7f6fb;
+}
+
+.card,
+.stat-card,
+.dashboard-card {
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(39, 22, 75, .05);
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th, td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #eeeaf5;
+  text-align: left;
+}
+
+th {
+  color: #66558c;
+  background: #f8f6fc;
+}
+
+input, select, textarea {
+  border: 1px solid #ded8eb;
+  border-radius: 9px;
+  padding: 11px 13px;
+  max-width: 100%;
+}
+
+button:hover {
+  filter: brightness(.96);
+}
+
+@media(max-width:768px) {
+  .sidebar {
+    max-width: 100%;
+  }
+
+  .main-content,
+  main {
+    width: 100%;
+    padding: 14px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+   }
