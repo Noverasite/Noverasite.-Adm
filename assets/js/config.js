@@ -4,8 +4,8 @@
 // project Supabase baru Anda (jangan gunakan service_role key).
 // =====================================================================
 
-export const SUPABASE_URL = "ISI_PROJECT_URL_SUPABASE_ANDA";
-export const SUPABASE_PUBLISHABLE_KEY = "ISI_PUBLISHABLE_OR_ANON_KEY_SUPABASE_ANDA";
+export const SUPABASE_URL = "https://lmpzxkctfehannknlwwo.supabase.co/rest/v1/";
+export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_upmi62I1P-6jPd5KD_7vTQ_gSWqOwoE;" 
 export const STORAGE_BUCKET = "noverasite-media";
 
 export function formatRupiah(amount) {
