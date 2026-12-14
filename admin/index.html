@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin — NOVERASITE</title>
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div id="adminApp" class="admin-layout" style="display: none;">
+    <!-- Sidebar Navigasi Admin -->
+    <aside id="adminSidebar" class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <img
+            id="adminSidebarLogo"
+            src="../assets/images/placeholder.png"
+            alt="Logo NOVERASITE"
+            class="sidebar-logo"
+          />
+          <div>
+            <div style="font-weight: 800; font-size: 0.95rem;">NOVERASITE</div>
+            <div style="font-size: 0.75rem; color: #d8c8f0;">Panel Admin</div>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li><button type="button" class="menu-btn is-active" data-section="sec-dashboard">Dashboard</button></li>
+          <li><button type="button" class="menu-btn" data-section="sec-katalog">Manajemen Katalog</button></li>
+          <li><button type="button" class="menu-btn" data-section="sec-layanan">Manajemen Layanan</button></li>
+          <li><button type="button" class="menu-btn" data-section="sec-website">Manajemen Website</button></li>
+          <li><button type="button" class="menu-btn" data-section="sec-pesan">Pesan Pelanggan</button></li>
+          <li><button type="button" class="menu-btn" data-section="sec-testimoni">Testimoni</button></li>
+          <li><button type="button" class="menu-btn" data-section="sec-pengaturan">Pengaturan</button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" class="btn btn-secondary btn-sm">Lihat Website Publik</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama Admin -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka menu">☰</button>
+          <div>
+            <h1 id="adminPageTitle" class="page-heading">Dashboard</h1>
+            <div id="adminUserEmail" class="admin-user-email">Memuat akun...</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="panel-section is-active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Produk / Katalog</div>
+            <div id="statProducts" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Layanan</div>
+            <div id="statServices" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pesan Masuk</div>
+            <div id="statMessages" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Testimoni Tersimpan</div>
+            <div id="statTestimonials" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card-title">Ringkasan Aktivitas Terkini</h2>
+          <div id="activityLogList" class="admin-user-email">Memuat ringkasan aktivitas...</div>
+        </div>
+      </section>
+
+      <!-- 2. MANAJEMEN KATALOG -->
+      <section id="sec-katalog" class="panel-section">
+        <div class="admin-card">
+          <h2 id="productFormTitle" class="admin-card-title">Tambah Produk / Jasa Katalog</h2>
+          <form id="productForm">
+            <input type="hidden" id="productId" />
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="productName" class="form-label">Nama Produk / Jasa *</label>
+                <input type="text" id="productName" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="productCategory" class="form-label">Kategori *</label>
+                <input type="text" id="productCategory" class="form-control" placeholder="Contoh: Paket Administrasi" required />
+              </div>
+
+              <div class="form-group">
+                <label for="productPrice" class="form-label">Harga (Rp) *</label>
+                <input type="number" id="productPrice" class="form-control" min="0" step="100" required />
+              </div>
+
+              <div class="form-group">
+                <label for="productAvailability" class="form-label">Status Ketersediaan *</label>
+                <select id="productAvailability" class="form-control">
+                  <option value="Tersedia">Tersedia</option>
+                  <option value="Terbatas">Terbatas</option>
+                  <option value="Habis">Habis</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="productDescription" class="form-label">Deskripsi *</label>
+              <textarea id="productDescription" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="productImageFile" class="form-label">Upload Foto Produk / Jasa</label>
+              <input type="file" id="productImageFile" class="form-control" accept="image/*" />
+              <input type="hidden" id="productCurrentImageUrl" />
+            </div>
+
+            <div class="checkbox-row">
+              <label>
+                <input type="checkbox" id="productIsActive" checked />
+                Tampilkan / Aktif di Website Customer
+              </label>
+            </div>
+
+            <div class="action-group">
+              <button type="submit" id="saveProductBtn" class="btn btn-primary">Simpan Katalog</button>
+              <button type="button" id="cancelProductEditBtn" class="btn btn-secondary" style="display: none;">Batal Edit</button>
+            </div>
+            <div id="productFeedback" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card-title">Daftar Katalog</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gambar</th>
+                  <th>Nama</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Ketersediaan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr><td colspan="7">Memuat data katalog...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MANAJEMEN LAYANAN -->
+      <section id="sec-layanan" class="panel-section">
+        <div class="admin-card">
+          <h2 id="serviceFormTitle" class="admin-card-title">Tambah / Edit Layanan</h2>
+          <form id="serviceForm">
+            <input type="hidden" id="serviceId" />
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="serviceTitle" class="form-label">Nama Layanan *</label>
+                <input type="text" id="serviceTitle" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="servicePrice" class="form-label">Harga (Rp)</label>
+                <input type="number" id="servicePrice" class="form-control" min="0" step="100" value="0" />
+              </div>
+
+              <div class="form-group">
+                <label for="servicePriceLabel" class="form-label">Label Harga (Opsional)</label>
+                <input type="text" id="servicePriceLabel" class="form-control" placeholder="Contoh: Konsultasi & Penawaran" />
+              </div>
+
+              <div class="form-group">
+                <label for="serviceSortOrder" class="form-label">Urutan Tampil</label>
+                <input type="number" id="serviceSortOrder" class="form-control" value="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceDescription" class="form-label">Deskripsi Layanan *</label>
+              <textarea id="serviceDescription" class="form-control" required></textarea>
+            </div>
+
+            <div class="checkbox-row">
+              <label>
+                <input type="checkbox" id="serviceIsPublished" checked />
+                Publikasikan di Website Customer
+              </label>
+            </div>
+
+            <div class="action-group">
+              <button type="submit" class="btn btn-primary">Simpan Layanan</button>
+              <button type="button" id="cancelServiceEditBtn" class="btn btn-secondary" style="display: none;">Batal Edit</button>
+            </div>
+            <div id="serviceFeedback" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card-title">Daftar Layanan</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layanan</th>
+                  <th>Harga / Label</th>
+                  <th>Publikasi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="servicesTableBody">
+                <tr><td colspan="4">Memuat data layanan...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MANAJEMEN WEBSITE -->
+      <section id="sec-website" class="panel-section">
+        <div class="admin-card">
+          <h2 class="admin-card-title">Kelola Konten &amp; Bagian Website Customer</h2>
+          <form id="websiteContentForm">
+            <div class="form-group">
+              <label for="webHeroTitle" class="form-label">Kalimat Utama Beranda (Hero)</label>
+              <input type="text" id="webHeroTitle" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="webHeroSubtitle" class="form-label">Deskripsi Beranda (Hero)</label>
+              <textarea id="webHeroSubtitle" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="webAboutText" class="form-label">Tentang Kami</label>
+              <textarea id="webAboutText" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="webVisionText" class="form-label">Visi Perusahaan</label>
+              <textarea id="webVisionText" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="webMissionText" class="form-label">Misi Perusahaan (1 baris = 1 poin misi)</label>
+              <textarea id="webMissionText" class="form-control" required></textarea>
+            </div>
+
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="showServicesToggle" /> Tampilkan Bagian Layanan</label>
+              <label><input type="checkbox" id="showCatalogToggle" /> Tampilkan Bagian Katalog</label>
+              <label><input type="checkbox" id="showTestimonialsToggle" /> Tampilkan Bagian Testimoni</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan Perubahan Website</button>
+            <div id="websiteFeedback" class="status-msg"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. PESAN PELANGGAN -->
+      <section id="sec-pesan" class="panel-section">
+        <div class="admin-card">
+          <h2 class="admin-card-title">Pesan Masuk dari Pelanggan</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pengirim</th>
+                  <th>Kontak</th>
+                  <th>Subjek &amp; Pesan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="messagesTableBody">
+                <tr><td colspan="5">Memuat pesan pelanggan...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="messageFeedback" class="status-msg"></div>
+        </div>
+      </section>
+
+      <!-- 6. TESTIMONI -->
+      <section id="sec-testimoni" class="panel-section">
+        <div class="admin-card">
+          <h2 id="testimonialFormTitle" class="admin-card-title">Tambah Testimoni Pelanggan Asli</h2>
+          <form id="testimonialForm">
+            <input type="hidden" id="testimonialId" />
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="testimonialCustomerName" class="form-label">Nama Pelanggan *</label>
+                <input type="text" id="testimonialCustomerName" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="testimonialBusinessName" class="form-label">Nama Usaha / UMKM</label>
+                <input type="text" id="testimonialBusinessName" class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="testimonialRating" class="form-label">Rating (1 - 5)</label>
+                <select id="testimonialRating" class="form-control">
+                  <option value="5">5 Bintang</option>
+                  <option value="4">4 Bintang</option>
+                  <option value="3">3 Bintang</option>
+                  <option value="2">2 Bintang</option>
+                  <option value="1">1 Bintang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="testimonialComment" class="form-label">Ulasan Asli Pelanggan *</label>
+              <textarea id="testimonialComment" class="form-control" required></textarea>
+            </div>
+
+            <div class="checkbox-row">
+              <label>
+                <input type="checkbox" id="testimonialIsPublished" />
+                Publikasikan Testimoni Ini
+              </label>
+            </div>
+
+            <div class="action-group">
+              <button type="submit" class="btn btn-primary">Simpan Testimoni</button>
+              <button type="button" id="cancelTestimonialEditBtn" class="btn btn-secondary" style="display: none;">Batal Edit</button>
+            </div>
+            <div id="testimonialFeedback" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card-title">Daftar Testimoni</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pelanggan</th>
+                  <th>Rating</th>
+                  <th>Ulasan</th>
+                  <th>Publikasi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="testimonialsTableBody">
+                <tr><td colspan="5">Memuat testimoni...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PENGATURAN -->
+      <section id="sec-pengaturan" class="panel-section">
+        <div class="admin-card">
+          <h2 class="admin-card-title">Identitas Perusahaan, Kontak &amp; Logo NOVERASITE</h2>
+          <form id="settingsForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="settingCompanyName" class="form-label">Nama Perusahaan</label>
+                <input type="text" id="settingCompanyName" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="settingEmail" class="form-label">Email Resmi</label>
+                <input type="email" id="settingEmail" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="settingInstagram" class="form-label">Instagram</label>
+                <input type="text" id="settingInstagram" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="settingWhatsapp" class="form-label">Nomor WhatsApp (Format angka, misal: 6281234567890)</label>
+                <input type="text" id="settingWhatsapp" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="settingLogoFile" class="form-label">Upload Logo Asli NOVERASITE</label>
+              <input type="file" id="settingLogoFile" class="form-control" accept="image/*" />
+              <input type="hidden" id="settingCurrentLogoUrl" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+            <div id="settingsFeedback" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card-title">Profil &amp; Keamanan Akun Admin</h2>
+          <p id="adminProfileInfo" class="admin-user-email" style="margin-bottom: 12px;">
+            Autentikasi dikelola aman melalui Supabase Auth.
+          </p>
+          <form id="adminProfileForm">
+            <div class="form-group">
+              <label for="adminFullName" class="form-label">Nama Lengkap Admin</label>
+              <input type="text" id="adminFullName" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-secondary">Perbarui Profil Admin</button>
+            <div id="profileFeedback" class="status-msg"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>
