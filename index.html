@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVERASITE — Solusi Administrasi Digital untuk Bisnis yang Lebih Terstruktur</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <!-- A. NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand-link">
+        <img
+          id="navbarLogo"
+          src="./assets/images/placeholder.png"
+          alt="Logo NOVERASITE"
+          class="brand-logo"
+        />
+        <span id="navbarBrandName" class="brand-name">NOVERASITE</span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul id="navMenu" class="nav-menu">
+          <li><a href="#beranda" class="nav-link">Beranda</a></li>
+          <li><a href="#tentang-kami" class="nav-link">Tentang Kami</a></li>
+          <li><a href="#visi-misi" class="nav-link">Visi &amp; Misi</a></li>
+          <li><a href="#layanan" class="nav-link">Layanan</a></li>
+          <li><a href="#katalog" class="nav-link">Katalog</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./login.html" class="btn btn-outline btn-sm">Admin</a>
+        <a href="#kontak" class="btn btn-primary btn-sm">Hubungi Kami</a>
+        <button
+          type="button"
+          id="navToggle"
+          class="nav-toggle"
+          aria-label="Buka atau tutup menu navigasi"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. HERO SECTION -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="heroTitle" class="hero-title">
+            NOVERASITE — Solusi Administrasi Digital untuk Bisnis yang Lebih Terstruktur.
+          </h1>
+          <p id="heroSubtitle" class="hero-desc">
+            Kami hadir membantu UMKM dan usaha kecil mengelola kebutuhan administrasi bisnis secara lebih mudah, efektif, dan profesional.
+          </p>
+          <div class="hero-buttons">
+            <a href="#layanan" class="btn btn-primary">Lihat Layanan</a>
+            <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <span class="hero-card-badge">Fokus UMKM &amp; Usaha Kecil</span>
+          <h3>Administrasi Rapi, Operasional Terarah</h3>
+          <ul class="hero-checklist">
+            <li>Pencatatan transaksi &amp; stok lebih teratur</li>
+            <li>Data usaha dan pelanggan terdokumentasi</li>
+            <li>Solusi praktis sesuai skala usaha kecil</li>
+            <li>Layanan responsif dan transparan</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- C. TENTANG KAMI -->
+    <section id="tentang-kami" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Tentang Kami</span>
+          <h2 class="section-title">Profil &amp; Peran NOVERASITE</h2>
+          <p class="section-subtitle">
+            Mendampingi pelaku usaha kecil membangun fondasi administrasi yang rapi dan berkelanjutan.
+          </p>
+        </div>
+
+        <div class="about-box">
+          <p id="aboutText" class="about-text">
+            NOVERASITE bergerak di bidang layanan administrasi digital untuk UMKM, toko, warung, dan usaha kecil. Kami hadir untuk membantu pelaku usaha mengelola administrasi, pencatatan transaksi, stok barang, data pelanggan, serta kebutuhan administrasi lainnya secara lebih mudah, terstruktur, dan profesional sehingga pemilik usaha dapat fokus mengembangkan bisnisnya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. VISI DAN MISI -->
+    <section id="visi-misi" class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Visi &amp; Misi</span>
+          <h2 class="section-title">Arah &amp; Komitmen Layanan Kami</h2>
+        </div>
+
+        <div class="vm-grid">
+          <div class="card">
+            <h3 class="card-title">Visi</h3>
+            <p id="visionText" class="card-desc">
+              Menjadi mitra layanan administrasi digital yang membantu UMKM dan usaha kecil berkembang melalui pengelolaan bisnis yang lebih teratur, efektif, dan profesional.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Misi</h3>
+            <ul id="missionList" class="mission-list">
+              <li>Menyediakan layanan administrasi digital yang mudah digunakan dan terjangkau.</li>
+              <li>Membantu UMKM mengelola data, transaksi, dan stok usaha secara terstruktur.</li>
+              <li>Mengembangkan solusi digital sesuai kebutuhan usaha kecil.</li>
+              <li>Memberikan pelayanan yang responsif dan berorientasi pada kebutuhan pelanggan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. LAYANAN -->
+    <section id="layanan" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Layanan</span>
+          <h2 class="section-title">Layanan Administrasi Digital</h2>
+          <p class="section-subtitle">
+            Dirancang untuk menjawab kebutuhan administrasi harian UMKM, toko, warung, dan usaha kecil.
+          </p>
+        </div>
+
+        <div id="servicesContainer" class="grid-3">
+          <article class="card">
+            <h3 class="card-title">Administrasi dan Pengelolaan Data Usaha</h3>
+            <p class="card-desc">Penataan dan pengelolaan data administrasi usaha agar tersimpan rapi dan mudah ditelusuri.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Pencatatan Penjualan dan Transaksi</h3>
+            <p class="card-desc">Pencatatan transaksi harian yang terstruktur untuk memudahkan pemantauan pemasukan dan arus kas.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Pengelolaan Stok Barang</h3>
+            <p class="card-desc"> pencatatan stok masuk dan keluar barang agar ketersediaan produk usaha lebih terkontrol.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Laporan Keuangan Sederhana</h3>
+            <p class="card-desc">Penyusunan rekap keuangan dan ringkasan usaha yang jelas untuk membantu pengambilan keputusan.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Pengelolaan Data Pelanggan</h3>
+            <p class="card-desc">Pendataan informasi pelanggan secara rapi untuk mendukung pelayanan yang lebih terorganisir.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Pembuatan Template Administrasi</h3>
+            <p class="card-desc">Pembuatan format catatan, rekap, dan dokumen administrasi sesuai kebutuhan operasional usaha.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Layanan Digital Lainnya</h3>
+            <p class="card-desc">Dukungan pengelolaan administrasi digital tambahan sesuai kebutuhan spesifik usaha kecil Anda.</p>
+            <div class="service-price">Konsultasi &amp; Penawaran</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. KATALOG PRODUK DAN JASA -->
+    <section id="katalog" class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Katalog</span>
+          <h2 class="section-title">Katalog Produk &amp; Jasa</h2>
+          <p class="section-subtitle">
+            Daftar produk dan paket layanan administrasi yang tersedia untuk kebutuhan usaha Anda.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div id="categoryFilters" class="catalog-filters">
+            <button type="button" class="filter-btn active" data-category="Semua">Semua</button>
+          </div>
+          <input
+            type="search"
+            id="catalogSearch"
+            class="form-control"
+            style="max-width: 260px;"
+            placeholder="Cari produk atau jasa..."
+            aria-label="Cari produk atau jasa"
+          />
+        </div>
+
+        <div id="catalogContainer" class="grid-3">
+          <div class="card">
+            <p class="card-desc">Memuat katalog produk dan jasa...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. TESTIMONI & RATING (DISEMBUNYIKAN SAMPAI ADA ULASAN ASLI) -->
+    <section id="testimoni" class="section is-hidden" aria-hidden="true">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Testimoni</span>
+          <h2 class="section-title">Ulasan Pelanggan</h2>
+        </div>
+        <div id="testimonialsContainer" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- H. KONTAK -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Kontak</span>
+          <h2 class="section-title">Hubungi NOVERASITE</h2>
+          <p class="section-subtitle">
+            Silakan kirim pesan atau hubungi kami untuk informasi layanan dan administrasi usaha Anda.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3 class="card-title">Informasi Kontak</h3>
+            <p class="card-desc">Saluran resmi komunikasi NOVERASITE:</p>
+
+            <div class="contact-info-list">
+              <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div id="contactEmail" class="contact-value">noverasiteadmin@gmail.com</div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-label">Instagram</div>
+                <div id="contactInstagram" class="contact-value">@noverasite</div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-label">WhatsApp</div>
+                <div id="contactWhatsappText" class="contact-value">Terhubung melalui admin</div>
+                <div style="margin-top: 10px;">
+                  <a
+                    id="contactWhatsappLink"
+                    href="https://wa.me/6281234567890"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Chat WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Kirim Pesan</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="senderName" class="form-label">Nama Lengkap *</label>
+                <input type="text" id="senderName" name="senderName" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail" class="form-label">Email *</label>
+                <input type="email" id="senderEmail" name="senderEmail" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="senderPhone" class="form-label">Nomor WhatsApp / Telepon</label>
+                <input type="text" id="senderPhone" name="senderPhone" class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="messageSubject" class="form-label">Subjek *</label>
+                <input type="text" id="messageSubject" name="messageSubject" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="messageBody" class="form-label">Pesan *</label>
+                <textarea id="messageBody" name="messageBody" class="form-control" required></textarea>
+              </div>
+
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary">
+                Kirim Pesan
+              </button>
+              <div id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- I. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-row">
+            <img
+              id="footerLogo"
+              src="./assets/images/placeholder.png"
+              alt="Logo NOVERASITE"
+              class="footer-logo"
+            />
+            <span class="footer-title" style="margin-bottom: 0;">NOVERASITE</span>
+          </div>
+          <p class="card-desc" style="color: #dfd2f2;">
+            Layanan administrasi digital untuk membantu UMKM, toko, warung, dan usaha kecil mengelola operasional secara lebih terstruktur dan profesional.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang-kami">Tentang Kami</a></li>
+            <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kontak</h4>
+          <ul class="footer-links">
+            <li id="footerEmail">Email: noverasiteadmin@gmail.com</li>
+            <li id="footerInstagram">Instagram: @noverasite</li>
+            <li><a href="./login.html">Login Admin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> NOVERASITE. Hak cipta dilindungi.</span>
+        <span>Layanan Administrasi Digital UMKM</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    const navToggle = document.getElementById("navToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+  </script>
+</body>
+    </html>
